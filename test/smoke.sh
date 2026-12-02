@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Builds a throwaway repo with three stacks and checks gh-stack-ls output.
+# Builds a throwaway repo with three stacks and checks gh-bosk output.
 set -u
-BIN="$(cd "$(dirname "$0")/.." && pwd)/gh-stack-ls"
+BIN="$(cd "$(dirname "$0")/.." && pwd)/gh-bosk"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 fails=0
 expect() {

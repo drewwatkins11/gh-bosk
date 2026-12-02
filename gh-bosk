@@ -6,7 +6,7 @@ import argparse, json, os, re, subprocess, sys
 PALETTE = [(76, 203, 241), (77, 202, 125), (110, 173, 38), (245, 200, 0), (248, 144, 72),
            (244, 98, 81), (235, 130, 188), (159, 131, 228), (80, 132, 243)]
 
-p = argparse.ArgumentParser(prog="gh stack-ls", description=__doc__)
+p = argparse.ArgumentParser(prog="gh bosk", description=__doc__)
 p.add_argument("-l", "--long", action="store_true", help="show age, PR title and state, and commits for each branch")
 p.add_argument("-s", "--stack", action="store_true", help="only show the current branch's stack")
 p.add_argument("-r", "--reverse", action="store_true", help="print trunk first")
@@ -121,7 +121,7 @@ def fetch_prs():
     except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError) as e:
         repo, reason = None, str(e)
     if not repo:
-        print(f"gh stack-ls: could not load PR details from GitHub ({clean(reason)}); showing PR numbers only",
+        print(f"gh bosk: could not load PR details from GitHub ({clean(reason)}); showing PR numbers only",
               file=sys.stderr)
         return {}
     prs = {}

@@ -1,8 +1,8 @@
-# gh-stack-ls
+# gh-bosk
 
-A `gt ls`-style tree of every stack that [`gh stack`](https://github.com/github/gh-stack) tracks in the current repository.
+A bosk is a small wood. `gh bosk` cruises every stack that [`gh stack`](https://github.com/github/gh-stack) tracks in the current repository and draws them as a `gt ls`-style tree.
 
-`gh stack view` shows only the stack you are on. `gh stack-ls` shows all of them at once:
+`gh stack view` shows only the stack you are on. `gh bosk` shows all of them at once:
 
 ```
 ◉      a2 (#102)
@@ -19,11 +19,29 @@ In a terminal, each stack gets its own column colour, using Graphite's palette a
 ## Install
 
 ```sh
-gh extension install drewwatkins11/gh-stack-ls
-gh stack-ls
+gh extension install drewwatkins11/gh-bosk
+gh bosk
 ```
 
 Requires `git`, `python3`, and the `gh-stack` extension. macOS and Linux only.
+
+### Upgrading from gh-stack-ls
+
+This extension used to be called `gh-stack-ls`. `gh extension upgrade` can't follow the rename, so reinstall it:
+
+```sh
+gh extension remove stack-ls
+gh extension install drewwatkins11/gh-bosk
+```
+
+### Aliases
+
+gh aliases can include flags, so you can make short versions of the views you use most:
+
+```sh
+gh alias set bl 'bosk --long'    # gh bl, like gt log
+gh alias set bs 'bosk --stack'   # gh bs, like gt ls --stack
+```
 
 ## Options
 
