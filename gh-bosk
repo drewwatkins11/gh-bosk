@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gt ls-style view of every gh stack stack in this repo. Read-only; no network."""
+"""gt ls-style tree of every stack gh stack tracks in this repo. Read-only; only --long uses the network."""
 import argparse, json, os, re, subprocess, sys
 
 # Graphite's column palette, in its order.
